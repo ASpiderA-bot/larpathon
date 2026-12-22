@@ -10,7 +10,7 @@ A nostalgic handheld-style campus adventure about racing overlapping academic de
 
 Open `index.html` in a modern browser, or run `python3 -m http.server 8000` in this folder. The game has no build step, external runtime API calls, sign-in or server. Start a game to activate the original Web Audio soundtrack (browser gesture requirement).
 
-## Controls and rules (redesigned edition)
+## Controls and rules
 
 - **Arrows/WASD** or D-pad: move. Each tile costs one game minute; holding a direction walks quickly.
 - **E / A button**: interact at a room. Collect the lab record from the library, deliver it to the computer lab by its specific deadline. Print the report at either printer and submit it to the faculty room by 16:00. Both required.
@@ -21,9 +21,9 @@ Open `index.html` in a modern browser, or run `python3 -m http.server 8000` in t
 
 ## Visual and sound design
 
-Original pixel-art campus, 17 × 13 tiles. Only a small 240 × 160 pixel character-following viewport is visible on desktop (192 × 180 on mobile), with rapid camera tweening and pixelated rendering. The GBA-inspired title screen, room portraits, beveled dialogue boxes and original synthesized chiptune distinguish this version from the initial board-game interface. Library, lab, classroom, print shop, chai, faculty room, sprint and victory all have separate musical cues; closures and printer failures use an alarm, music ducking and a visual warning. Sound can be muted. No Pokémon sprites, sound recordings, music or other game assets are used.
+Original pixel-art campus, 17 × 13 tiles. Only a small 240 × 160 pixel character-following viewport is visible on desktop (192 × 180 on mobile), with rapid camera tweening and pixelated rendering. The GBA-inspired title screen, room portraits, beveled dialogue boxes and original synthesized chiptune create the nostalgic handheld experience. Library, lab, classroom, print shop, chai, faculty room, sprint and victory all have separate musical cues; closures and printer failures use an alarm, music ducking and a visual warning. Sound can be muted. No Pokémon sprites, sound recordings, music or other game assets are used.
 
-Typography: Tiny5 by the Tiny5 Project Authors, under SIL Open Font License 1.1. Original font from Google Fonts, subset and embedded locally as WOFF in `style.css`. See `OFL-Tiny5.txt` and https://github.com/Gissio/font_tiny5. The supplied reference was a legacy Windows `.FON` without a clear redistribution license; Tiny5 is the licensed web-font alternative.
+Typography: Tiny5 by the Tiny5 Project Authors, under SIL Open Font License 1.1. Original font from Google Fonts, subset and embedded locally as WOFF in `style.css`. See `OFL-Tiny5.txt` and https://github.com/Gissio/font_tiny5.
 
 ## AI architecture
 
@@ -33,7 +33,7 @@ Typography: Tiny5 by the Tiny5 Project Authors, under SIL Open Font License 1.1.
 
 ## Tests
 
-Run `node test.cjs`. The redesigned engine passed 60 seeded games, 90 selected safe disruptions and 1,215 candidate disruption checks plus losing-path and printer-jam boundary tests. The live browser preview completed deliveries after an AI corridor closure, verified sound context activation, and checked Chaos Mode, journal and mute controls.
+Run `node test.cjs`. The engine passed 60 seeded games, 90 selected safe disruptions and 1,215 candidate disruption checks plus losing-path and printer-jam boundary tests. Browser playtesting completed deliveries after an AI corridor closure, verified sound context activation, and checked Chaos Mode, journal and mute controls.
 
 ## Limits
 
