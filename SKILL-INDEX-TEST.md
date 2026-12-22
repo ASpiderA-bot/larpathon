@@ -10,10 +10,10 @@ The supplied `skills-index.md` was a catalogue pointing to Mac-local OpenCode/ag
 | hackathon-build / code-quality | Small dependency-free browser app with engine separated from UI. |
 | backend-rules | Not applicable; no backend or secrets. |
 | frontend-taste / frontend-review | Retro classroom visual identity; responsive touch and keyboard controls, clear goals and loss/win feedback. |
-| hackathon-testing / boundary-review | Reproducible seeded solution and disruption tests, explicit invalid action/failure-path coverage. |
+| hackathon-testing / boundary-review | 60 seeded wins, 90 selected safe disruptions, 1,852 candidates examined; explicit invalid-action and loss-path tests. |
 | hackathon-validation | No human-user study was conducted or claimed. |
 | hackathon-judge / hackathon-demo | Demonstrate actual movement, AI disruption validation, completion, and mode switching; describe planner accurately. |
 | github-root-safety | Confirmed exact target repository, public visibility, blank state and connector write permission before upload; only project files, no secrets. Full Mac safety skill unavailable. |
-| hackathon-submit | Live link, repo, demo, screenshots and write-up must be reviewed by Arnab before final submission. |
+| hackathon-submit | Live link, repo, demo, screenshots and write-up must be reviewed by the project owner before final submission. |
 
 **Catalogue issue:** a path-only index is not portable across devices. Add a safe exported skill bundle, version/hash, prerequisites, expected artifacts/acceptance criteria and route-specific fallback guidance to make remote testing reproducible.
