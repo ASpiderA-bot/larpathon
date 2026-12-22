@@ -21,7 +21,7 @@ Open `index.html` in a modern browser, or run `python3 -m http.server 8000` in t
 
 ## Visual and sound design
 
-Original pixel-art campus, 17 × 13 tiles. Only a small 240 × 160 pixel character-following viewport is visible on desktop (192 × 180 on mobile), with rapid camera tweening and pixelated rendering. The GBA-inspired title screen, room portraits, beveled dialogue boxes and original synthesized chiptune create the nostalgic handheld experience. Library, lab, classroom, print shop, chai, faculty room, sprint and victory all have separate musical cues; closures and printer failures use an alarm, music ducking and a visual warning. Sound can be muted. No Pokémon sprites, sound recordings, music or other game assets are used.
+Original pixel-art campus, 17 × 13 tiles. Only a small 240 × 160 pixel character-following viewport is visible on desktop (192 × 180 on mobile), with rapid camera tweening and pixelated rendering. The GBA-inspired title screen, room portraits, beveled dialogue boxes and original synthesized chiptune create the nostalgic handheld experience. Library, lab, classroom, print shop, chai, faculty room, sprint and victory all have separate musical cues; closures and printer failures use an alarm, music ducking and a visual warning. Sound can be muted. No sprites, sound recordings, music or other game assets are used.
 
 Typography: Tiny5 by the Tiny5 Project Authors, under SIL Open Font License 1.1. Original font from Google Fonts, subset and embedded locally as WOFF in `style.css`. See `OFL-Tiny5.txt` and https://github.com/Gissio/font_tiny5.
 
