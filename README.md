@@ -2,47 +2,39 @@
 
 **LARPATHON 2026 · 22 December 2026**
 
-A student has one hour to deliver two submissions before college closes. The campus is a small maze, and unexpected obligations force genuine trade-offs between time, routes, and energy. The project turns the real experience of balancing academic work and last-minute commitments into a playable strategy puzzle.
+A nostalgic handheld-style campus adventure about racing overlapping academic deadlines. An adaptive, search-based AI game director introduces disruptions and validates whether a winning route still exists.
 
-## Play
+**Play:** https://deadline-dungeon-last-bell.floralpassionflower256.chatgpt.site
 
-**Live game:** https://deadline-dungeon-last-bell.floralpassionflower256.chatgpt.site
+## Run locally
 
-Open `index.html` in a modern browser (or serve this folder with `python3 -m http.server 8000`). No build, login, payment, external network or API key required.
+Open `index.html` in a modern browser, or run `python3 -m http.server 8000` in this folder. The game has no build step, external runtime API calls, sign-in or server. Start a game to activate the original Web Audio soundtrack (browser gesture requirement).
 
-- Arrows / WASD, adjacent map tile, or on-screen D-pad: move (2 game minutes).
-- E / Interact / tap your current room: perform room action.
-- Shift + direction or Sprint toggle: move two clear tiles in one turn, spending one charge.
-- Chai restores one sprint charge once per run, at the cost of four minutes.
-- Deliver the library record to the lab by the displayed lab deadline, and the printed report to the faculty room by 16:00. Both submissions are required to win.
-- Two stars for both deliveries; +1 for finishing by 15:50; +1 for an optional surprise meeting.
-- Campus Sprint: one adaptive disruption. Chaos Mode: tighter lab deadline and up to two disruptions. Restart retries the same seed; New Day changes the map seed and may rearrange rooms. Local best score is saved in browser storage.
+## Controls and rules (redesigned edition)
 
-## Where AI matters
+- **Arrows/WASD** or D-pad: move. Each tile costs one game minute; holding a direction walks quickly.
+- **E / A button**: interact at a room. Collect the lab record from the library, deliver it to the computer lab by its specific deadline. Print the report at either printer and submit it to the faculty room by 16:00. Both required.
+- **Shift + direction / B toggle**: two clear tiles in one minute, spending one of two sprint charges. Chai restores one charge once per run, at the cost of three minutes.
+- **J / Journal**: objectives, exact deadlines, controls, and AI decision evidence. The compass indicates the direction of the next objective, not its route.
+- Campus Sprint: one adaptive disruption. Chaos Mode: earlier lab deadline and up to two disruptions. New Day rearranges the campus; Restart retries the same seed.
+- Two stars for completing both submissions; +1 for finishing by 15:50; +1 for attending the optional classroom meeting. Best score saved locally.
 
-The game uses a self-contained **search-based AI planning agent**, not an LLM wrapper. The director simulates possible changes to the current world (corridor closures, printer failures or an optional meeting) and runs a uniform-cost search for every candidate. Expanded search state includes location, task completion, sprint resource and chai usage; deadlines and movement/interactions are enforced by the actual game rules. Candidates without a winning path are removed. The director scores remaining candidates on how much they affect the optimal route, remaining slack, game mode and the player's sprint use. An in-game panel reports the evaluated and feasible candidate counts, chosen disruption and optimal delay.
+## Visual and sound design
 
-The same solver checks each generated layout before the run starts. Earlier arrival with equivalent state dominates later arrival because disruptions persist and all deadlines are upper bounds. A generated event leaves a feasible route from the player's state at that moment; subsequent mistakes can still lose the game. If a player is already unable to win, the director adds no new disruption.
+Original pixel-art campus, 17 × 13 tiles. Only a small 240 × 160 pixel character-following viewport is visible on desktop (192 × 180 on mobile), with rapid camera tweening and pixelated rendering. The GBA-inspired title screen, room portraits, beveled dialogue boxes and original synthesized chiptune distinguish this version from the initial board-game interface. Library, lab, classroom, print shop, chai, faculty room, sprint and victory all have separate musical cues; closures and printer failures use an alarm, music ducking and a visual warning. Sound can be muted. No Pokémon sprites, sound recordings, music or other game assets are used.
 
-## Architecture
+Typography: Tiny5 by the Tiny5 Project Authors, under SIL Open Font License 1.1. Original font from Google Fonts, subset and embedded locally as WOFF in `style.css`. See `OFL-Tiny5.txt` and https://github.com/Gissio/font_tiny5. The supplied reference was a legacy Windows `.FON` without a clear redistribution license; Tiny5 is the licensed web-font alternative.
 
-- `engine.js`: deterministic state transitions, procedural layout, uniform-cost planning, adaptive AI director.
-- `app.js`: UI, input, game feedback, lightweight synthesized audio, local best scores.
-- `index.html`, `style.css`: accessible responsive retro pixel-art interface. Artwork is original SVG/CSS, no external assets.
-- `test.cjs`: reproducible Node assertions for seeds and state boundaries.
+## AI architecture
 
-## Verify
+`engine.js`: deterministic rules, procedural level generator, uniform-cost state-space search and adaptive director. Each disruption candidate (including candidate blocks on the player's optimal route) is simulated from the actual current state; impossible candidates are excluded. The director scores viable choices by predicted route disruption, remaining time, mode and sprint usage. The journal shows candidate counts and chosen event. This is classical symbolic AI, not an LLM wrapper.
 
-```sh
-node test.cjs
-```
+`world.js`: original pixel-art renderer, partial viewport and camera. `sound.js`: original two-voice 16-bar loop, locally synthesized motifs and alarm. `app.js`: gameplay controls, state feedback, dialogue, objective compass, mode management and local score. `index.html`, `style.css`: game UI. `test.cjs`: seeded solver tests.
 
-Verified run: 60 seeded games completed successfully, 90 selected disruptions stayed solvable, and 1,852 candidate disruptions were evaluated. The browser interface also completed both submissions, and the public deployment responded to movement controls.
+## Tests
 
-The tests simulate an optimal route through 30 seeds per mode, replan after each director decision, confirm actual submissions complete within deadlines and check failure/invalid-action paths. Initial layouts and selected disruptions are validated by executing the same state transitions used by the UI.
+Run `node test.cjs`. The redesigned engine passed 60 seeded games, 90 selected safe disruptions and 1,215 candidate disruption checks plus losing-path and printer-jam boundary tests. The live browser preview completed deliveries after an AI corridor closure, verified sound context activation, and checked Chaos Mode, journal and mute controls.
 
 ## Limits
 
-This is a finite, two-objective puzzle game, not a full campus simulation. Search is classical symbolic AI; no generative model/API, persistent server, multiplayer or unverified claims of user testing. Daily seeds use ISO date and game number. A solver-feasible puzzle may still be challenging for a human. The game is fiction; it does not represent any real institution or named person.
-
-Built from scratch during LARPATHON using AI coding assistance.
+Finite single-player puzzle with two modes and no online accounts, server, third-party model or multiplayer. AI validates feasibility at a disruption point; future player decisions can make the puzzle unwinnable. The fictional campus does not represent a real institution or named person. Audio and artwork original. Developed with AI coding assistance during LARPATHON.
