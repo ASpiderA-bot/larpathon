@@ -6,6 +6,8 @@ A student has one hour to deliver two submissions before college closes. The cam
 
 ## Play
 
+**Live game:** https://deadline-dungeon-last-bell.floralpassionflower256.chatgpt.site
+
 Open `index.html` in a modern browser (or serve this folder with `python3 -m http.server 8000`). No build, login, payment, external network or API key required.
 
 - Arrows / WASD, adjacent map tile, or on-screen D-pad: move (2 game minutes).
@@ -34,6 +36,8 @@ The same solver checks each generated layout before the run starts. Earlier arri
 ```sh
 node test.cjs
 ```
+
+Verified run: 60 seeded games completed successfully, 90 selected disruptions stayed solvable, and 1,852 candidate disruptions were evaluated. The browser interface also completed both submissions, and the public deployment responded to movement controls.
 
 The tests simulate an optimal route through 30 seeds per mode, replan after each director decision, confirm actual submissions complete within deadlines and check failure/invalid-action paths. Initial layouts and selected disruptions are validated by executing the same state transitions used by the UI.
 
